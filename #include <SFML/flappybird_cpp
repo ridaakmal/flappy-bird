@@ -1,30 +1,39 @@
+#include <iostream>
 #include <SFML/Graphics.hpp>
+Using namespace std;
 using namespace sf;
 int main()
 {
-
     RenderWindow window(VideoMode({ 800, 600 }), "flappy bird");
     window.setFramerateLimit(60);
-    float birdY = 250.f;
-float vel = 0.f;
-CircleShape bird(20.f);
+
+    float birdY = 250.0;
+float vel = 0.0;
+
+CircleShape bird(20);
  bird.setFillColor(Color::Yellow);
-  bird.setOutlineThickness(-2.f);     
+  bird.setOutlineThickness(-2);     
   bird.setOutlineColor(Color::Black);
-CircleShape eye(5.f);
+CircleShape eye(5);
     eye.setFillColor(Color::White);
-    eye.setOutlineThickness(1.5f);
+    eye.setOutlineThickness(1.5);
     eye.setOutlineColor(Color::Black);
- RectangleShape beak({ 12.f, 7.f });
+ RectangleShape beak({ 12, 7 });
     beak.setFillColor(Color(255, 100, 0));
-    beak.setOutlineThickness(1.5f);
+    beak.setOutlineThickness(1.5);
     beak.setOutlineColor(Color::Black);
- RectangleShape ground({ 800.f, 100.f });
-    ground.setPosition({ 0.f, 500.f });
+
+ RectangleShape ground({ 800, 100 });
+    ground.setPosition({ 0, 500 });
     ground.setFillColor(Color(0, 191, 0));
-    ground.setOutlineThickness(-3.f);
+    ground.setOutlineThickness(-3);
     ground.setOutlineColor(Color::Black);
 
+float pipeX[N] = { 800, 1150, 1500 };
+float pipeH[N] = { 150, 220, 120 };
+
+ RectangleShape pipe;
+ pipe.setFillColor(Color::Magenta);
  
     while (window.isOpen())
     {
@@ -32,19 +41,46 @@ CircleShape eye(5.f);
         {
             if (event->is<Event::Closed>())
                 window.close();
-        }
+        
         if (Keyboard::isKeyPressed(Keyboard::Key::Escape))
             window.close();
+
+
  if (Keyboard::isKeyPressed(Keyboard::Key::Space))
-            vel = -6.5f;
-        vel += 0.3f;
+            vel = -6.5;
+        vel += 0.3;
         birdY += vel;
-         if (birdY < 0.f) { birdY = 0.f; vel = 0.f; }
-        if (birdY > 464.f) { birdY = 464.f; vel = 0.f; }
-        bird.setPosition({ 200.f, birdY });
-eye.setPosition({ 222.f, birdY + 7.f });  
-        beak.setPosition({ 230.f, birdY + 20.f });
+         if (birdY < 0) { birdY = 0; vel = 0.0; }
+        if (birdY > 464) { birdY = 464; vel = 0; }
+        bird.setPosition({ 200, birdY });
+eye.setPosition({ 222, birdY + 7 });  
+        beak.setPosition({ 230, birdY + 20 });
+
+ for (int i = 0; i < N; i++)
+ {
+     pipeX[i] -= 3.5;
+
+     if (pipeX[i] < -70)
+     {
+         pipeX[i] += N * 350;
+         pipeH[i] = 80 + (rand() % 200);
+    }
+ }
+
+}
           window.clear(Color(113, 197, 207)); 
+
+for (int i = 0; i < N; i++)
+{
+    pipe.setSize({ 70, pipeH[i] });
+    pipe.setPosition({ pipeX[i], 0 });
+    window.draw(pipe);
+
+    pipe.setSize({ 70, 500 - pipeH[i] - 150 });
+    pipe.setPosition({ pipeX[i], pipeH[i] + 150 });
+    window.draw(pipe);
+}
+
         window.draw(ground);              
         window.draw(bird);
         window.draw(eye);                   
