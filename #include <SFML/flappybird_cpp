@@ -1,0 +1,31 @@
+#include <SFML/Graphics.hpp>
+using namespace sf;
+int main()
+{
+    RenderWindow window(VideoMode({ 800, 600 }), "flappy bird");
+    window.setFramerateLimit(60);
+    float circleY = 250.f;
+    float vel = 3.f; 
+    CircleShape circle(20.f);
+    circle.setFillColor(Color::White);
+    while (window.isOpen())
+    {
+        while (const std::optional event = window.pollEvent())
+        {
+            if (event->is<Event::Closed>())
+                window.close();
+        }
+        if (Keyboard::isKeyPressed(Keyboard::Key::Escape))
+            window.close();
+        circleY += vel;
+        if (circleY <= 0.f || circleY >= 560.f)
+        {
+            vel = -vel;
+        }
+        circle.setPosition({ 380.f, circleY });
+        window.clear(Color::Black);
+        window.draw(circle);
+        window.display();
+    }
+    return 0;
+}
