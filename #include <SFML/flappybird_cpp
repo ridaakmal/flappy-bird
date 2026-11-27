@@ -2,12 +2,13 @@
 using namespace sf;
 int main()
 {
+
     RenderWindow window(VideoMode({ 800, 600 }), "flappy bird");
     window.setFramerateLimit(60);
-    float circleY = 250.f;
-    float vel = 3.f; 
-    CircleShape circle(20.f);
-    circle.setFillColor(Color::White);
+    float birdY = 250.f;
+float vel = 0.f;
+CircleShape bird(20.f);
+    bird.setFillColor(Color::Yellow);
     while (window.isOpen())
     {
         while (const std::optional event = window.pollEvent())
@@ -17,14 +18,15 @@ int main()
         }
         if (Keyboard::isKeyPressed(Keyboard::Key::Escape))
             window.close();
-        circleY += vel;
-        if (circleY <= 0.f || circleY >= 560.f)
-        {
-            vel = -vel;
-        }
-        circle.setPosition({ 380.f, circleY });
+ if (Keyboard::isKeyPressed(Keyboard::Key::Space))
+            vel = -6.5f;
+        vel += 0.3f;
+        birdY += vel;
+         if (birdY < 0.f) { birdY = 0.f; vel = 0.f; }
+        if (birdY > 564.f) { birdY = 564.f; vel = 0.f; }
+        bird.setPosition({ 380.f, birdY });
         window.clear(Color::Black);
-        window.draw(circle);
+        window.draw(bird);
         window.display();
     }
     return 0;
