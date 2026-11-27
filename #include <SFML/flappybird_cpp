@@ -8,7 +8,24 @@ int main()
     float birdY = 250.f;
 float vel = 0.f;
 CircleShape bird(20.f);
-    bird.setFillColor(Color::Yellow);
+ bird.setFillColor(Color::Yellow);
+  bird.setOutlineThickness(-2.f);     
+  bird.setOutlineColor(Color::Black);
+CircleShape eye(5.f);
+    eye.setFillColor(Color::White);
+    eye.setOutlineThickness(1.5f);
+    eye.setOutlineColor(Color::White);
+ RectangleShape beak({ 12.f, 7.f });
+    beak.setFillColor(Color(255, 100, 0));
+    beak.setOutlineThickness(1.5f);
+    beak.setOutlineColor(Color::Black);
+ RectangleShape ground({ 1200.f, 1000.f });
+    ground.setPosition({ 0.f, 200.f });
+    ground.setFillColor(Color(0, 191, 0));
+    ground.setOutlineThickness(-3.f);
+    ground.setOutlineColor(Color::Black);
+
+ 
     while (window.isOpen())
     {
         while (const std::optional event = window.pollEvent())
@@ -23,10 +40,15 @@ CircleShape bird(20.f);
         vel += 0.3f;
         birdY += vel;
          if (birdY < 0.f) { birdY = 0.f; vel = 0.f; }
-        if (birdY > 564.f) { birdY = 564.f; vel = 0.f; }
+        if (birdY > 464.f) { birdY = 464.f; vel = 0.f; }
         bird.setPosition({ 380.f, birdY });
-        window.clear(Color::Black);
+eye.setPosition({ 222.f, birdY + 7.f });  
+        beak.setPosition({ 230.f, birdY + 20.f });
+          window.clear(Color(113, 197, 207)); 
+        window.draw(ground);              
         window.draw(bird);
+        window.draw(eye);                   
+        window.draw(beak);                  
         window.display();
     }
     return 0;
