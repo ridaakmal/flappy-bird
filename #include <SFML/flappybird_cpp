@@ -1,9 +1,12 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
-Using namespace std;
+#include<ctime>
+#include <cstdlib>
+using namespace std;
 using namespace sf;
 int main()
 {
+srand(static_cast<unsigned>(time(0)));
     RenderWindow window(VideoMode({ 800, 600 }), "flappy bird");
     window.setFramerateLimit(60);
 
@@ -28,7 +31,7 @@ CircleShape eye(5);
     ground.setFillColor(Color(0, 191, 0));
     ground.setOutlineThickness(-3);
     ground.setOutlineColor(Color::Black);
-
+  const int N = 3;
 float pipeX[N] = { 800, 1150, 1500 };
 float pipeH[N] = { 150, 220, 120 };
 
@@ -41,33 +44,35 @@ float pipeH[N] = { 150, 220, 120 };
         {
             if (event->is<Event::Closed>())
                 window.close();
-        
-        if (Keyboard::isKeyPressed(Keyboard::Key::Escape))
-            window.close();
-
-
- if (Keyboard::isKeyPressed(Keyboard::Key::Space))
-            vel = -6.5;
+        if (const auto* keyPressed = event->getIf<Event::KeyPressed>())
+            {
+                if (keyPressed->code == Keyboard::Key::Escape)
+                    window.close();
+                if (keyPressed->code == Keyboard::Key::Space)
+                    vel = -6.5f;
+            }
+    }
         vel += 0.3;
         birdY += vel;
          if (birdY < 0) { birdY = 0; vel = 0.0; }
-        if (birdY > 464) { birdY = 464; vel = 0; }
-        bird.setPosition({ 200, birdY });
+ if (birdY > 460) { birdY = 460; vel = 0.0f; }      
+bird.setPosition({ 200, birdY });
 eye.setPosition({ 222, birdY + 7 });  
         beak.setPosition({ 230, birdY + 20 });
 
  for (int i = 0; i < N; i++)
- {
-     pipeX[i] -= 3.5;
+        {
+            pipeX[i] -= 3.5f;
 
-     if (pipeX[i] < -70)
-     {
-         pipeX[i] += N * 350;
-         pipeH[i] = 80 + (rand() % 200);
+            if (pipeX[i] < -70)
+            {
+                pipeX[i] += N * 350;
+                pipeH[i] = 80.0f + (rand() % 200);
+            }
     }
  }
 
-}
+
           window.clear(Color(113, 197, 207)); 
 
 for (int i = 0; i < N; i++)
