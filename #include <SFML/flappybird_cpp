@@ -1,4 +1,5 @@
 #include <iostream>
+#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include<ctime>
 #include <cstdlib>
@@ -21,6 +22,25 @@ srand(static_cast<unsigned>(time(0)));
     Text bestText(font, "Best: 0", 30);
     bestText.setFillColor(Color::Black);
     bestText.setPosition({ 630.f, 30.f });
+
+SoundBuffer flapBuffer;
+SoundBuffer scoreBuffer;
+SoundBuffer gameOverBuffer;
+if (!flapBuffer.loadFromFile("flap.wav"))
+{
+    return -1;
+}
+if (!scoreBuffer.loadFromFile("score.wav"))
+{
+    return -1;
+}
+if (!gameOverBuffer.loadFromFile("gameover.wav"))
+{
+    return -1;
+}
+Sound flapSound(flapBuffer);
+Sound scoreSound(scoreBuffer);
+Sound gameOverSound(gameOverBuffer);
 
     float birdY = 250.0;
 float vel = 0.0;
@@ -78,6 +98,7 @@ float pipeH[N] = { 150, 220, 120 };
          text.setString("score: 0");
      }
      vel = -6.5f;
+flapSound.play();
  }
    if (keyPressed->code == Keyboard::Key::R && gameOver)
                 {
@@ -104,15 +125,19 @@ if (started == true && gameOver == false)
     birdY += vel;
     if (birdY < 0) 
 { 
-birdY = 0; vel = 0.0; 
+birdY = 0;
+vel = 0.0; 
 }
     if (birdY > 460) 
 { 
    birdY = 460; 
 vel = 0.0; 
+if(gameOver==false)
+{
 gameOver = true;
+gameOverSound.play();
 }
-
+}
     for (int i = 0; i < N; i++)
     {
         pipeX[i] -= 3.5;
@@ -127,13 +152,18 @@ gameOver = true;
         {
             if (birdY<pipeH[i] || birdY + 40>pipeH[i] + 150)
             {
+               if(gameOver==false)
+             {
                 gameOver = true;
+                gameOverSound.play();
+               }
             }
         }
         if (scored[i] == false && pipeX[i] + 70 < 200)
         {
             scored[i] = true;
             score++;
+            scoreSound.play();
             text.setString("score: " + to_string(score));
 
             if (score > bestScore)
@@ -170,7 +200,7 @@ for (int i = 0; i < N; i++)
  window.draw(bestText);
  if (gameOver)
         {
-            text.setString("game Over, score: " + to_string(score) + " press R to restart");
+            text.setString("game Over, score: " + to_string(score) + "\n press R to restart");
             window.draw(text);
         }
         window.display();
