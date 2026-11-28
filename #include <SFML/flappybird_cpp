@@ -10,15 +10,17 @@ srand(static_cast<unsigned>(time(0)));
     RenderWindow window(VideoMode({ 800, 600 }), "flappy bird");
     window.setFramerateLimit(60);
   Font font;
-    if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) return -1;
-
+    if (!font.openFromFile("C:/Windows/Fonts/arial.ttf"))
+{
+   return -1;
+}
     Text text(font, "Press Space to Start", 30);
     text.setFillColor(Color::Black);
     text.setPosition({ 100.f, 100.f });
 
     Text bestText(font, "Best: 0", 30);
     bestText.setFillColor(Color::Black);
-    bestText.setPosition({ 800.f, 300.f });
+    bestText.setPosition({ 630.f, 30.f });
 
     float birdY = 250.0;
 float vel = 0.0;
@@ -68,30 +70,66 @@ float pipeH[N] = { 150, 220, 120 };
             {
                 if (keyPressed->code == Keyboard::Key::Escape)
                     window.close();
-                if (keyPressed->code == Keyboard::Key::Space)
-                    vel = -6.5f;
+                 if (keyPressed->code == Keyboard::Key::Space && gameOver == false)
+ {
+     if (started == false)
+     {
+         started = true;
+         text.setString("score: 0");
+     }
+     vel = -6.5f;
+ }
             }
     }
-        vel += 0.3;
-        birdY += vel;
-         if (birdY < 0) { birdY = 0; vel = 0.0; }
- if (birdY > 460) { birdY = 460; vel = 0.0f; }      
+
+if (started == true && gameOver == false)
+{
+    vel += 0.3;
+    birdY += vel;
+    if (birdY < 0) 
+{ 
+birdY = 0; vel = 0.0; 
+}
+    if (birdY > 460) 
+{ 
+   birdY = 460; vel = 0.0; 
+}
+
+    for (int i = 0; i < N; i++)
+    {
+        pipeX[i] -= 3.5;
+
+        if (pipeX[i] < -70)
+        {
+            pipeX[i] += N * 350;
+            pipeH[i] = 80.0 + (rand() % 200);
+            scored[i] = false;
+        }
+        if (240 > pipeX[i] && 200 < pipeX[i] + 70)
+        {
+            if (birdY<pipeH[i] || birdY + 40>pipeH[i] + 150)
+            {
+                gameOver = true;
+            }
+        }
+        if (scored[i] == false && pipeX[i] + 70 < 200)
+        {
+            scored[i] = true;
+            score++;
+            text.setString("score: " + to_string(score));
+
+            if (score > bestScore)
+            {
+                bestScore = score;
+                bestText.setString("Best: " + to_string(bestScore));
+            }
+        }
+    }
+}
+
 bird.setPosition({ 200, birdY });
 eye.setPosition({ 222, birdY + 7 });  
-        beak.setPosition({ 230, birdY + 20 });
-
- for (int i = 0; i < N; i++)
-        {
-            pipeX[i] -= 3.5f;
-
-            if (pipeX[i] < -70)
-            {
-                pipeX[i] += N * 350;
-                pipeH[i] = 80.0f + (rand() % 200);
-            }
-    }
- 
-
+beak.setPosition({ 230, birdY + 20 });
 
           window.clear(Color(113, 197, 207)); 
 
