@@ -16,7 +16,7 @@ srand(static_cast<unsigned>(time(0)));
 }
     Text text(font, "Press Space to Start", 30);
     text.setFillColor(Color::Black);
-    text.setPosition({ 100.f, 100.f });
+    text.setPosition({ 30.f, 30.f });
 
     Text bestText(font, "Best: 0", 30);
     bestText.setFillColor(Color::Black);
@@ -79,8 +79,24 @@ float pipeH[N] = { 150, 220, 120 };
      }
      vel = -6.5f;
  }
+   if (keyPressed->code == Keyboard::Key::R && gameOver)
+                {
+                    birdY = 250.0f;
+                    vel = 0.0f;
+                    score = 0;
+                    started = false;
+                    gameOver = false;
+                    text.setString("Press Space to Start");
+
+                    for (int i = 0; i < N; i++)
+                    {
+                        pipeX[i] = 800.0f + i * 350.0f;
+                        pipeH[i] = 80.0f + (rand() % 200);
+                        scored[i] = false;
+                    }
             }
     }
+}
 
 if (started == true && gameOver == false)
 {
@@ -152,6 +168,11 @@ for (int i = 0; i < N; i++)
         window.draw(beak);    
          window.draw(text);
  window.draw(bestText);
+ if (gameOver)
+        {
+            text.setString("game Over, score: " + to_string(score) + " press R to restart");
+            window.draw(text);
+        }
         window.display();
     }
     return 0;
