@@ -9,6 +9,16 @@ int main()
 srand(static_cast<unsigned>(time(0)));
     RenderWindow window(VideoMode({ 800, 600 }), "flappy bird");
     window.setFramerateLimit(60);
+  Font font;
+    if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) return -1;
+
+    Text text(font, "Press Space to Start", 30);
+    text.setFillColor(Color::Black);
+    text.setPosition({ 100.f, 100.f });
+
+    Text bestText(font, "Best: 0", 30);
+    bestText.setFillColor(Color::Black);
+    bestText.setPosition({ 800.f, 300.f });
 
     float birdY = 250.0;
 float vel = 0.0;
@@ -34,9 +44,19 @@ CircleShape eye(5);
   const int N = 3;
 float pipeX[N] = { 800, 1150, 1500 };
 float pipeH[N] = { 150, 220, 120 };
+  bool scored[N] = { false, false, false };
+
 
  RectangleShape pipe;
  pipe.setFillColor(Color::Magenta);
+ pipe.setOutlineThickness(-3.f);
+    pipe.setOutlineColor(Color::Black);
+
+    
+    int score = 0;
+    int bestScore = 0;
+    bool started = false;
+    bool gameOver = false;
  
     while (window.isOpen())
     {
@@ -70,7 +90,7 @@ eye.setPosition({ 222, birdY + 7 });
                 pipeH[i] = 80.0f + (rand() % 200);
             }
     }
- }
+ 
 
 
           window.clear(Color(113, 197, 207)); 
@@ -89,7 +109,9 @@ for (int i = 0; i < N; i++)
         window.draw(ground);              
         window.draw(bird);
         window.draw(eye);                   
-        window.draw(beak);                  
+        window.draw(beak);    
+         window.draw(text);
+ window.draw(bestText);
         window.display();
     }
     return 0;
