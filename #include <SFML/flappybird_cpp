@@ -92,7 +92,9 @@ birdY = 0; vel = 0.0;
 }
     if (birdY > 460) 
 { 
-   birdY = 460; vel = 0.0; 
+   birdY = 460; 
+vel = 0.0; 
+gameOver = true;
 }
 
     for (int i = 0; i < N; i++)
